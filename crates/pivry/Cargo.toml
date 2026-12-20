@@ -1,0 +1,38 @@
+[package]
+name = "pivry"
+description = "Command-line tools and SSH agent for PIV smart cards"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+pivry.workspace = true
+libc.workspace = true
+clap.workspace = true
+signal-hook = "0.3"
+strum.workspace = true
+tempfile.workspace = true
+serde = { version = "1", features = ["derive"] }
+basic-toml = "0.1"
+x509-cert = { version = "0.2.5", default-features = false }
+
+[lib]
+name = "pivry_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pivry"
+path = "src/main.rs"
+# pivry-core's library (named pivry) owns target/doc/pivry/. CLI APIs are in pivry_cli.
+doc = false
+
+[dev-dependencies]
+ssh-key = { version = "0.6.7", default-features = false, features = ["std", "ed25519"] }

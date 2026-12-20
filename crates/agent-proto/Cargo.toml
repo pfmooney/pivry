@@ -1,0 +1,20 @@
+[package]
+name = "pivry-agent-proto"
+description = "SSH agent message framing and encoding for pivry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+buffers.workspace = true
+strum.workspace = true
+
+[lib]
+name = "agent_proto"
+path = "src/lib.rs"

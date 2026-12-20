@@ -1,0 +1,19 @@
+[package]
+name = "pivry-pcsc"
+description = "Safe access to system PC/SC readers and cards for pivry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tracing.workspace = true
+
+[lib]
+name = "pcsc"
+path = "src/lib.rs"

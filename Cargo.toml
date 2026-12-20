@@ -1,0 +1,36 @@
+[workspace]
+members = [
+    "crates/agent-proto",
+    "crates/pcsc",
+    "crates/buffers",
+    "crates/piv",
+    "crates/pivry-core",
+    "crates/pivry",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MPL-2.0"
+repository = "https://github.com/pfmooney/pivry"
+publish = false
+
+[workspace.dependencies]
+# Internal crates; keep `version` in step with workspace.package.
+agent-proto = { package = "pivry-agent-proto", path = "crates/agent-proto", version = "0.1.0" }
+buffers = { package = "pivry-buffers", path = "crates/buffers", version = "0.1.0" }
+pcsc = { package = "pivry-pcsc", path = "crates/pcsc", version = "0.1.0" }
+piv = { package = "pivry-piv", path = "crates/piv", version = "0.1.0" }
+pivry = { package = "pivry-core", path = "crates/pivry-core", version = "0.1.0" }
+
+clap = { version = "4.6", features = ["std", "help", "usage", "error-context"] }
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+libc = "0.2"
+strum = { version = "0.28", features = ["derive"] }
+tempfile = "3"
+tracing = "0.1"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

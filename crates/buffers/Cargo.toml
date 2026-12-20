@@ -1,0 +1,23 @@
+[package]
+name = "pivry-buffers"
+description = "Byte buffers with ordinary and guarded storage for pivry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+libc.workspace = true
+tracing.workspace = true
+
+[lib]
+name = "buffers"
+path = "src/lib.rs"
+
+[dev-dependencies]
+tempfile.workspace = true
